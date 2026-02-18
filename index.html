@@ -1,126 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Welcome - Coming Soon</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #4e73df, #1cc88a);
-            color: #fff;
-            text-align: center;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-        .container {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 50px;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 500px;
-        }
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+    background-size:400% 400%;
+    animation: gradient 10s ease infinite;
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+}
 
-        h1 {
-            font-size: 40px;
-            margin-bottom: 20px;
-        }
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
 
-        p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
+.container{
+    max-width:700px;
+    padding:20px;
+}
 
-        .countdown {
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
+h1{
+    font-size:60px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-bottom:20px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
 
-        input[type="email"] {
-            padding: 12px;
-            width: 70%;
-            border: none;
-            border-radius: 25px;
-            outline: none;
-        }
+@keyframes glow{
+    from{ text-shadow: 0 0 10px #00f7ff;}
+    to{ text-shadow: 0 0 25px #00f7ff, 0 0 40px #00f7ff;}
+}
 
-        button {
-            padding: 12px 20px;
-            border: none;
-            border-radius: 25px;
-            background: #f6c23e;
-            color: #000;
-            font-weight: bold;
-            cursor: pointer;
-            margin-left: 10px;
-        }
+p{
+    font-size:18px;
+    margin-bottom:30px;
+    opacity:0.8;
+}
 
-        button:hover {
-            background: #dda20a;
-        }
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:30px;
+}
 
-        footer {
-            margin-top: 20px;
-            font-size: 14px;
-            opacity: 0.8;
-        }
-    </style>
+.time-box{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+    backdrop-filter:blur(10px);
+}
+
+.time-box span{
+    font-size:30px;
+    font-weight:600;
+    display:block;
+}
+
+.subscribe{
+    margin-top:20px;
+}
+
+.subscribe input{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+}
+
+.subscribe button{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    background:#00f7ff;
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.subscribe button:hover{
+    background:#fff;
+}
+
+.social{
+    margin-top:25px;
+}
+
+.social a{
+    color:#fff;
+    margin:0 10px;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.social a:hover{
+    color:#00f7ff;
+}
+
+@media(max-width:600px){
+    h1{font-size:40px;}
+    .countdown{flex-wrap:wrap;}
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>Welcome!</h1>
-        <p>Our website is coming soon. Stay tuned!</p>
+<div class="container">
+    <h1>COMING SOON</h1>
+    <p>We are working hard to launch our website. Stay tuned!</p>
 
-        <div class="countdown" id="countdown">
-            Launching Soon...
+    <div class="countdown">
+        <div class="time-box">
+            <span id="days">00</span>
+            Days
         </div>
-
-        <div>
-            <input type="email" placeholder="Enter your email">
-            <button>Notify Me</button>
+        <div class="time-box">
+            <span id="hours">00</span>
+            Hours
         </div>
-
-        <footer>
-            © 2026 Your Company. All rights reserved.
-        </footer>
+        <div class="time-box">
+            <span id="minutes">00</span>
+            Minutes
+        </div>
+        <div class="time-box">
+            <span id="seconds">00</span>
+            Seconds
+        </div>
     </div>
 
-    <script>
-        // Set launch date (change this date)
-        const launchDate = new Date("March 30, 2026 00:00:00").getTime();
+    <div class="subscribe">
+        <input type="email" placeholder="Enter your email">
+        <button>Notify Me</button>
+    </div>
 
-        const countdown = document.getElementById("countdown");
+    <div class="social">
+        <a href="#">🌐</a>
+        <a href="#">🐦</a>
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+    </div>
+</div>
 
-        const timer = setInterval(function () {
-            const now = new Date().getTime();
-            const distance = launchDate - now;
+<script>
+// Set launch date (YYYY, MM-1, DD, HH, MM, SS)
+const launchDate = new Date(2026, 2, 1, 0, 0, 0).getTime();
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+const timer = setInterval(function(){
+    const now = new Date().getTime();
+    const distance = launchDate - now;
 
-            countdown.innerHTML = 
-                days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            if (distance < 0) {
-                clearInterval(timer);
-                countdown.innerHTML = "We Are Live!";
-            }
-        }, 1000);
-    </script>
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+    if(distance < 0){
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML = "🚀 We Are Live!";
+    }
+},1000);
+</script>
 
 </body>
 </html>
